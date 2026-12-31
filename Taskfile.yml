@@ -2,8 +2,6 @@ version: "3"
 
 vars:
   IMAGE: '{{.IMAGE | default "restic-backup-docker:test"}}'
-  RESTIC_VERSION: '{{.RESTIC_VERSION | default "0.18.0"}}'
-  IMAGE_PREFIX: '{{.IMAGE_PREFIX | default "docker.io/"}}'
 
 env:
   IMAGE: "{{.IMAGE}}"
@@ -17,7 +15,7 @@ tasks:
   build:
     desc: Build the image under test
     cmds:
-      - docker build --quiet --build-arg RESTIC_VERSION={{.RESTIC_VERSION}} --build-arg IMAGE_PREFIX={{.IMAGE_PREFIX}} -t {{.IMAGE}} .
+      - docker build --quiet -t {{.IMAGE}} .
 
   lint:
     desc: Lint the Python test suite with ruff

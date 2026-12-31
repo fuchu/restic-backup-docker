@@ -94,25 +94,6 @@ Build the container (the container is named `backup-test`):
 
 The image needs BuildKit (default since Docker 23; on older Docker set `DOCKER_BUILDKIT=1`).
 
-### Build variables
-
-The restic client version and the source of the base images can be overridden at
-build time. They are Docker build args, and `./build.sh`, `task build` and
-`pytest --build` also read them from environment variables of the same name:
-
-* `RESTIC_VERSION` - version of the restic client image. Default: `0.18.0`
-* `IMAGE_PREFIX` - registry prefix for the base images (`alpine` and `restic/restic`), **including the trailing slash**. Default: `docker.io/`
-
-```sh
-RESTIC_VERSION=0.17.3 IMAGE_PREFIX=shharbor.heilansc.com/docker.io/ ./build.sh
-# or
-docker build --build-arg RESTIC_VERSION=0.17.3 \
-             --build-arg IMAGE_PREFIX=shharbor.heilansc.com/docker.io/ \
-             -t restic-backup .
-```
-
-These are build-time variables, unlike the runtime environment variables described below.
-
 Run the container:
 ```
 ./run.sh
