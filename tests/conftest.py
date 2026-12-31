@@ -63,7 +63,11 @@ def docker_client() -> Iterator[docker.DockerClient]:
 def image(request: pytest.FixtureRequest, docker_client: docker.DockerClient) -> str:
     """Tag of the image under test; built on demand with --build."""
     if request.config.getoption("--build"):
-        subprocess.run(["docker", "build", "--quiet", "-t", IMAGE, str(ROOT)], check=True)
+        cmd = ["docker", "build", "--quiet", "-t", IMAGE]
+        for arg in ("RESTIC_VERSION", "IMAGE_PREFIX"):
+            if arg in os.environ:
+                cmd.extend(["--build-arg", f"{arg}={os.environ[arg]}"])
+        subprocess.run([*cmd, str(ROOT)], check=True)
     try:
         docker_client.images.get(IMAGE)
     except docker.errors.ImageNotFound:

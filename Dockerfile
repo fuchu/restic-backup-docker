@@ -1,4 +1,11 @@
-FROM --platform=$TARGETPLATFORM docker.io/alpine:latest as rclone
+# Base image source prefix (must end with '/') and restic client version.
+# Override at build time, e.g.:
+#   docker build --build-arg IMAGE_PREFIX=shharbor.heilansc.com/docker.io/ \
+#                --build-arg RESTIC_VERSION=0.17.3 .
+ARG IMAGE_PREFIX=docker.io/
+ARG RESTIC_VERSION=0.18.0
+
+FROM --platform=$TARGETPLATFORM ${IMAGE_PREFIX}alpine:latest as rclone
 ARG TARGETPLATFORM
 
 RUN apk add wget
@@ -13,7 +20,7 @@ RUN if [ "$TARGETPLATFORM" = "linux/amd64" ]; then \
     fi
 
 
-FROM docker.io/restic/restic:0.18.0
+FROM ${IMAGE_PREFIX}restic/restic:${RESTIC_VERSION}
 
 RUN apk add --update --no-cache curl mailx shadow
 

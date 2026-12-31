@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+* Build variables `RESTIC_VERSION` (default `0.18.0`) and `IMAGE_PREFIX` (default `docker.io/`) to override the restic client version and the base image registry prefix; supported by the Dockerfile, `build.sh`, `Taskfile.yml` and `pytest --build`
 * Test suites in `tests/` (compat, features, structure) that run the image as a real container, plus a `Test` GitHub Actions workflow running them on every pull request. The suites are written in Python (pytest) and run via `mise install` and `task test`; `task test:sabotage` proves they detect a broken backup
 * `.gitattributes` pinning shell scripts, the Dockerfile and YAML files to LF line endings. With a Windows checkout (`core.autocrlf=true`) the scripts were checked out with CRLF, which made the built image fail to start with `exec /entry.sh: no such file or directory`
 
