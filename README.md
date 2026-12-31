@@ -8,23 +8,22 @@ This container runs restic backups in regular intervals.
 * Support `restic mount` inside the container to browse the backup files
 
 **Container**:
-* [ghcr.io/lobaro/restic-backup-docker](https://github.com/lobaro/restic-backup-docker/pkgs/container/restic-backup-docker)
-* Old: [lobaro/restic-backup-docker](https://hub.docker.com/r/lobaro/restic-backup-docker/)
+* [ghcr.io/fuchu/restic-backup-docker](https://github.com/fuchu/restic-backup-docker/pkgs/container/restic-backup-docker)
 
 Latest master (experimental):
 ```
-docker pull ghcr.io/lobaro/restic-backup-docker:master
+docker pull ghcr.io/fuchu/restic-backup-docker:master
 ```
 
 Latest release:
 ```
-docker pull ghcr.io/lobaro/restic-backup-docker:latest
+docker pull ghcr.io/fuchu/restic-backup-docker:latest
 ```
 
 # Contributing
 Pull Requests to improve the image are always wellcome. Please create an issue about the PR first.
 
-When behaviour of the image changes (Features, Bugfixes, Changes in the API) please update the "Unreleased" section of the [CHANGELOG.md](https://github.com/lobaro/restic-backup-docker/blob/master/CHANGELOG.md)
+When behaviour of the image changes (Features, Bugfixes, Changes in the API) please update the "Unreleased" section of the [CHANGELOG.md](https://github.com/fuchu/restic-backup-docker/blob/master/CHANGELOG.md)
 
 ## Tests
 
@@ -83,7 +82,7 @@ Please don't hesitate to report any issues you find. **Thanks.**
 
 Clone this repository:
 ```
-git clone https://github.com/Lobaro/restic-backup-docker.git
+git clone https://github.com/fuchu/restic-backup-docker.git
 cd restic-backup-docker
 ```
 
@@ -245,7 +244,7 @@ version: '3'
 
 services:
   restic:
-    image: ghcr.io/lobaro/restic-backup-docker:latest
+    image: ghcr.io/fuchu/restic-backup-docker:latest
     hostname: nas                                     # This will be visible in restic snapshot list
     restart: always
     privileged: true
